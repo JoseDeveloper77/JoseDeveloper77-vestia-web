@@ -1,0 +1,17 @@
+/* Tokens de la UX/UI base de VESTIA. Fuente de verdad: design/ux-ui-base/README.md */
+:root {
+  --bg: #fffafd;
+  --card: #ffffff;
+  --blush: #fff1f8;
+  --line: #f7e3ee;
+  --ink: #2a1a2e;
+  --muted: #7a6477;
+  --pink: #c42b69;
+  --pink-soft: #ee6fa3;
+  --purple: #8e3cb8;
+  --btn: linear-gradient(90deg, #f59ac1, #c9a0ec);
+  --grad: linear-gradient(45deg, #ffe29a, #ffae70, #f06fa6, #b77be0, #7f8cf0);
+  --text-grad: linear-gradient(90deg, #c42b69, #8e3cb8);
+  --shadow: 0 10px 28px rgba(183, 123, 224, 0.14);
+  --font: Poppins, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
