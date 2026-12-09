@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import {
-  BODY_AREAS, COLORS_LABEL, FIT_LABEL, HEELS_LABEL, OCCASION_LABEL, PRINTS_LABEL, SECTION_LABEL, SIZES, STYLE_WORDS,
+  BODY_AREAS, COLORS_LABEL, INSPIRATION_LABEL, MAX_INSPIRATIONS, FIT_LABEL, HEELS_LABEL, OCCASION_LABEL, PRINTS_LABEL, SECTION_LABEL, SIZES, STYLE_WORDS,
   toggle, type StyleAnswers,
 } from './options';
 
@@ -42,7 +42,15 @@ export function StyleQuiz({ initial, saving, error, onSave, onCancel }: {
   onSave: (a: StyleAnswers) => void;
   onCancel: () => void;
 }) {
-  const [a, setA] = useState<StyleAnswers>(initial);
+  const [a, setA] = useState<StyleAnswers>({ ...initial, inspirations: initial.inspirations ?? [] });
+  const [kind, setKind] = useState<keyof typeof INSPIRATION_LABEL>('musica');
+  const [name, setName] = useState('');
+  const addInspiration = () => {
+    const clean = name.trim().slice(0, 60);
+    if (!clean || a.inspirations.length >= MAX_INSPIRATIONS) return;
+    setA((prev) => ({ ...prev, inspirations: [...prev.inspirations, { kind, name: clean }] }));
+    setName('');
+  };
   const set = <K extends keyof StyleAnswers>(key: K, value: StyleAnswers[K]) => setA((prev) => ({ ...prev, [key]: value }));
   const setComfort = <K extends keyof StyleAnswers['comfort']>(key: K, value: StyleAnswers['comfort'][K]) =>
     setA((prev) => ({ ...prev, comfort: { ...prev.comfort, [key]: value } }));
@@ -131,6 +139,34 @@ export function StyleQuiz({ initial, saving, error, onSave, onCancel }: {
             onChange={(e) => set('budgetMaxEur', Number(e.target.value))} className="flex-1 accent-pink" />
           <span className="w-16 text-right font-bold">{a.budgetMaxEur} €</span>
         </label>
+      </Question>
+
+      <Question n={9} title="¿Qué o quién inspira tu estética?"
+        hint="Opcional. Música, artistas, deportistas o personajes cuyo estilo te gusta. Lo uso solo como inspiración.">
+        {a.inspirations.map((i, idx) => (
+          <button key={`${i.kind}-${i.name}-${idx}`} type="button" aria-label={`Quitar ${i.name}`}
+            onClick={() => set('inspirations', a.inspirations.filter((_, j) => j !== idx))}
+            className="min-h-11 rounded-full bg-btn px-3 text-xs font-semibold text-plum">
+            {i.name} · {INSPIRATION_LABEL[i.kind].toLowerCase()} ×
+          </button>
+        ))}
+        {a.inspirations.length < MAX_INSPIRATIONS && (
+          <div className="flex w-full gap-2">
+            <label className="sr-only" htmlFor="insp-kind">Tipo</label>
+            <select id="insp-kind" value={kind} onChange={(e) => setKind(e.target.value as keyof typeof INSPIRATION_LABEL)} className={selectCls}>
+              {(Object.keys(INSPIRATION_LABEL) as (keyof typeof INSPIRATION_LABEL)[]).map((k) => (
+                <option key={k} value={k}>{INSPIRATION_LABEL[k]}</option>
+              ))}
+            </select>
+            <label className="sr-only" htmlFor="insp-name">Nombre</label>
+            <input id="insp-name" value={name} maxLength={60} onChange={(e) => setName(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addInspiration(); } }}
+              placeholder="Ej.: rock de los 90, Frida Kahlo"
+              className="min-h-11 min-w-0 flex-1 rounded-full border border-line bg-card px-3 text-sm" />
+            <button type="button" onClick={addInspiration} disabled={!name.trim()}
+              className="min-h-11 rounded-full border-[1.5px] border-pink-soft px-3 text-sm font-semibold text-pink disabled:opacity-50">Añadir</button>
+          </div>
+        )}
       </Question>
 
       <label className="flex flex-col gap-1 text-sm font-bold">

@@ -13,4 +13,8 @@ describe('ficha de estilo', () => {
     expect(lines).toContain('Prefieres no marcar: cintura.');
     expect(lines.at(-1)).toBe('Talla M arriba y M abajo, hasta 80 € por prenda.');
   });
+  it('muestra las inspiraciones en el resumen', () => {
+    const lines = summarize({ ...EMPTY_ANSWERS, inspirations: [{ kind: 'musica', name: 'Rock de los 90' }, { kind: 'deportista', name: 'Serena Williams' }] });
+    expect(lines).toContain('Te inspiran: Rock de los 90 (música), Serena Williams (deportista).');
+  });
 });

@@ -16,6 +16,14 @@ export const COLORS_LABEL = { neutros: 'Neutros', vivos: 'Vivos', ambos: 'Ambos'
 export const PRINTS_LABEL = { si: 'Sí', no: 'No', a_veces: 'A veces' } as const;
 export const HEELS_LABEL = { si: 'Sí', no: 'No', indiferente: 'Me da igual' } as const;
 
+export const INSPIRATION_LABEL = {
+  musica: 'Música',
+  artista: 'Artista',
+  deportista: 'Deportista',
+  personaje: 'Personaje',
+} as const;
+export const MAX_INSPIRATIONS = 8;
+
 export const REASON_LABEL = {
   no_es_mi_estilo: 'No es mi estilo',
   muy_caro: 'Muy caro',
@@ -45,6 +53,8 @@ export interface StyleAnswers {
   bottomSize: Size;
   budgetMaxEur: number;
   note: string;
+  /** Qué o quién inspira su estética: inspiración de estilo, no un dato sobre la persona. */
+  inspirations: { kind: keyof typeof INSPIRATION_LABEL; name: string }[];
 }
 
 export const EMPTY_ANSWERS: StyleAnswers = {
@@ -59,6 +69,7 @@ export const EMPTY_ANSWERS: StyleAnswers = {
   bottomSize: 'M',
   budgetMaxEur: 80,
   note: '',
+  inspirations: [],
 };
 
 /** Añade o quita un valor de una lista, con un máximo opcional. */
@@ -80,6 +91,9 @@ export function summarize(a: StyleAnswers): string[] {
   if (a.highlight.length) lines.push(`Te gusta destacar: ${a.highlight.join(', ')}.`);
   if (a.avoid.length) lines.push(`Prefieres no marcar: ${a.avoid.join(', ')}.`);
   lines.push(`Talla ${a.topSize} arriba y ${a.bottomSize} abajo, hasta ${a.budgetMaxEur} € por prenda.`);
+  if (a.inspirations.length) {
+    lines.push(`Te inspiran: ${a.inspirations.map((i) => `${i.name} (${INSPIRATION_LABEL[i.kind].toLowerCase()})`).join(', ')}.`);
+  }
   if (a.note) lines.push(`Nota: «${a.note}»`);
   return lines;
 }
