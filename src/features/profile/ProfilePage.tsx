@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { ApiError, imgSrc } from '@/shared/api/client';
 import { useAuth } from '@/features/auth/AuthContext';
+import { StyleSection } from '@/features/style/StyleSection';
 import { KIND_LABEL, useDeleteItem, useGarments, usePhotos, useUploadGarment, useUploadPhoto, type Garment } from './api';
 
 export function ProfilePage() {
@@ -28,6 +29,8 @@ export function ProfilePage() {
         </div>
         <button type="button" onClick={() => void logout()} className="min-h-11 px-3 text-sm font-semibold text-purple">Salir</button>
       </div>
+      <StyleSection />
+
       {error && <p role="alert" className="text-sm text-pink">{error instanceof ApiError ? error.message : 'No se pudo subir la imagen.'}</p>}
 
       <div className="flex flex-col gap-2">
